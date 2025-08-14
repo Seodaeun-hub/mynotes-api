@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}홈 | Album{% endblock %}
+
+{% block content %}
+  <!-- Hero / Intro -->
+  <section class="py-5 text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light">MYNOTES</h1>
+        <p class="lead text-body-secondary">
+          MEMO / EVENTS 여기에 정리하세요.
+        </p>
+        <p>
+          <a href="/memos/new" class="btn btn-primary my-2">새 메모</a>
+          <a href="/events/new" class="btn btn-secondary my-2">새 일정</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Album grid -->
+  <div class="album py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+        <!--메모 카드-->
+        {% for memo in memos %}
+      <div class="col">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ memo.title }}</h5>
+            <p class="card-text">{{ memo.content[:100] }}{% if memo.content and memo.content|length > 100 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <a class="btn btn-sm btn-outline-secondary" href="/memos/{{ memo.id }}">View</a>
+                <a class="btn btn-sm btn-outline-secondary" href="/memos/{{ memo.id }}/edit">Edit</a>
+              </div>
+              <small class="text-body-secondary">{{ memo.created_at }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- 일정 카드 -->
+      {% for event in events %}
+      <div class="col">
+        <div class="card shadow-sm border-primary">
+          <div class="card-body">
+            <h5 class="card-title">{{ event.title }}</h5>
+            <p class="card-text">{{ event.description[:100] }}{% if event.description and event.description|length > 100 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <a class="btn btn-sm btn-outline-secondary" href="/events/{{ event.id }}">View</a>
+                <a class="btn btn-sm btn-outline-secondary" href="/events/{{ event.id }}/edit">Edit</a>
+              </div>
+              <small class="text-body-secondary">{{ event.start_at }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

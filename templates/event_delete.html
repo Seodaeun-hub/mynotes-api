@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}일정 삭제{% endblock %}
+
+{% block content %}
+<section class="py-5 container">
+  <div class="row">
+    <div class="col-lg-8 col-md-10 mx-auto">
+
+      <h2 class="mb-3">일정 삭제</h2>
+
+      <div class="alert alert-danger mb-4">
+        <strong>정말 삭제하시겠어요?</strong><br/>
+        이 작업은 되돌릴 수 없습니다.
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title mb-2">{{ event.title }}</h5>
+          <div class="text-body-secondary mb-3">
+            {{ event.start_at }} ~ {{ event.end_at }}
+          </div>
+          {% if event.description %}
+            <pre class="mb-0" style="white-space:pre-wrap; font-family:inherit;">{{ event.description }}</pre>
+          {% else %}
+            <div class="text-body-secondary">설명이 없습니다.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <form action="/events/{{ event.id }}/delete" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">네, 삭제합니다</button>
+        <a href="/events/{{ event.id }}" class="btn btn-outline-secondary">아니요, 취소</a>
+      </form>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

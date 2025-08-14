@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}메모 상세{% endblock %}
+
+{% block content %}
+<section class="py-5 container">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h2 class="mb-2">{{ memo.title }}</h2>
+      <div class="text-body-secondary">
+        작성: {{ memo.created_at }} · 수정: {{ memo.updated_at or '-' }}
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="/memos/{{ memo.id }}/edit" class="btn btn-outline-secondary">수정</a>
+      <form action="/memos/{{ memo.id }}/delete" method="post">
+        <button type="submit" class="btn btn-outline-danger">삭제</button>
+      </form>
+      <a href="/memos" class="btn btn-primary">목록</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <pre class="mb-0" style="white-space:pre-wrap; font-family:inherit;">{{ memo.content }}</pre>
+    </div>
+  </div>
+</section>
+{% endblock %}

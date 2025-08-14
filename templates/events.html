@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}일정 목록{% endblock %}
+
+{% block content %}
+<section class="py-5 container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">일정</h2>
+    <a href="/events/new" class="btn btn-primary">새 일정</a>
+  </div>
+
+  {% if flash %}
+    <div class="alert alert-{{ flash.type }} mb-4">{{ flash.message }}</div>
+  {% endif %}
+
+  {% if events and events|length > 0 %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>제목</th>
+            <th style="min-width: 180px;">시작</th>
+            <th style="min-width: 180px;">종료</th>
+            <th style="width: 200px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ev in events %}
+          <tr>
+            <td>
+              <a href="/events/{{ ev.id }}" class="link-body-emphasis text-decoration-none">
+                {{ ev.title }}
+              </a>
+              {% if ev.description %}
+                <div class="small text-body-secondary">{{ ev.description[:80] }}{% if ev.description|length > 80 %}...{% endif %}</div>
+              {% endif %}
+            </td>
+            <td>{{ ev.start_at }}</td>
+            <td>{{ ev.end_at }}</td>
+            <td class="text-end">
+              <a href="/events/{{ ev.id }}" class="btn btn-sm btn-outline-secondary">보기</a>
+              <a href="/events/{{ ev.id }}/edit" class="btn btn-sm btn-outline-secondary">수정</a>
+              <form action="/events/{{ ev.id }}/delete" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="text-center py-5 text-body-secondary">
+      아직 일정이 없어요. <a href="/events/new">새 일정</a>을 추가해보세요.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

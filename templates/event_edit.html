@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}일정 수정{% endblock %}
+
+{% block content %}
+<section class="py-5 container">
+  <div class="row">
+    <div class="col-lg-8 col-md-10 mx-auto">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h2 class="mb-2">일정 수정</h2>
+          <div class="text-body-secondary">
+            {{ event.start_at }} ~ {{ event.end_at }}
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/events/{{ event.id }}" class="btn btn-outline-secondary">상세보기</a>
+          <a href="/events" class="btn btn-outline-secondary">목록</a>
+        </div>
+      </div>
+
+      {% if flash %}
+        <div class="alert alert-{{ flash.type }} mb-4">{{ flash.message }}</div>
+      {% endif %}
+
+      <form action="/events/{{ event.id }}/edit" method="post" novalidate>
+        <div class="mb-3">
+          <label for="title" class="form-label">제목 <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            required
+            value="{{ event.title }}"
+            placeholder="예: 팀 미팅"
+          />
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="start_at" class="form-label">시작</label>
+            <input
+              type="datetime-local"
+              id="start_at"
+              name="start_at"
+              class="form-control"
+              required
+              value="{{ event.start_at }}"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="end_at" class="form-label">종료</label>
+            <input
+              type="datetime-local"
+              id="end_at"
+              name="end_at"
+              class="form-control"
+              required
+              value="{{ event.end_at }}"
+            />
+          </div>
+        </div>
+
+        <div class="mt-3 mb-3">
+          <label for="description" class="form-label">설명</label>
+          <textarea
+            id="description"
+            name="description"
+            class="form-control"
+            rows="6"
+            placeholder="선택 사항"
+          >{{ event.description }}</textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">저장</button>
+          <a href="/events/{{ event.id }}" class="btn btn-outline-secondary">취소</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

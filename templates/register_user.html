@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}회원가입{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-4 text-center">회원가입</h1>
+
+            {# 선택: 유효성 오류 리스트를 errors로 넘기면 표시됨 #}
+            {% if errors and errors|length > 0 %}
+              <div class="alert alert-danger mb-4" role="alert">
+                <ul class="mb-0 ps-3">
+                  {% for err in errors %}
+                    <li>{{ err }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+
+            <form action="/auth/register" method="post" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label">사용자명</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  name="name"
+                  placeholder="사용자명을 입력해 주세요"
+                  required
+                  value="{{ name or '' }}"
+                >
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  placeholder="이메일 주소를 입력해 주세요"
+                  required
+                  autocomplete="email"
+                  value="{{ email or '' }}"
+                >
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  name="password"
+                  placeholder="패스워드를 지정해 주세요"
+                  required
+                  autocomplete="new-password"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+              <a href="/auth/login" class="btn btn-outline-secondary w-100">로그인으로 이동</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

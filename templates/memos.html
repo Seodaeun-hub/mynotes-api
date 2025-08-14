@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}메모 목록{% endblock %}
+
+{% block content %}
+<section class="py-5 container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">메모</h2>
+    <a href="/memos/new" class="btn btn-primary">새 메모</a>
+  </div>
+
+  <!-- 성공/에러 배너 자리 -->
+  {% if flash %}
+    <div class="alert alert-{{ flash.type }} mb-4">{{ flash.message }}</div>
+  {% endif %}
+
+  {% if memos and memos|length > 0 %}
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+      {% for memo in memos %}
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title mb-2">{{ memo.title }}</h5>
+            <p class="card-text text-body-secondary flex-grow-1">
+              {{ memo.content[:120] }}{% if memo.content and memo.content|length > 120 %}...{% endif %}
+            </p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                <a class="btn btn-sm btn-outline-secondary" href="/memos/{{ memo.id }}">보기</a>
+                <a class="btn btn-sm btn-outline-secondary" href="/memos/{{ memo.id }}/edit">수정</a>
+                <form action="/memos/{{ memo.id }}/delete" method="post" class="ms-1">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+                </form>
+              </div>
+              <small class="text-body-secondary">
+                {{ memo.updated_at or memo.created_at }}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5 text-body-secondary">
+      아직 메모가 없어요. <a href="/memos/new">첫 메모</a>를 작성해보세요.
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
